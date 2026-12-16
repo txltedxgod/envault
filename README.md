@@ -1,5 +1,7 @@
 # envault
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Secure environment variable manager for teams with AES-128 encryption, version history, and React UI.
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
