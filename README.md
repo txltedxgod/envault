@@ -2,7 +2,7 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Secure environment variable manager for teams with AES-128 encryption, version history, and React UI.
+> Secure environment variable manager for teams with AES-128 encryption, version history, light/dark themes, EN/UK localization, and React UI.
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite)](https://vitejs.dev)
@@ -19,8 +19,9 @@
 
 - **Project Grouping:** Separate environment variables by project and environment.
 - **Encrypted at Rest:** All secret values are symmetrically encrypted using Fernet (AES-128-CBC + HMAC).
-- **Audit & Version History:** Track changes and previous values for every variable.
+- **Edit & Revision History:** Update variable keys/values in-place and inspect previous values for every variable.
 - **Export to `.env`:** One-click download of project configs as ready-to-use `.env` files.
+- **Light & Dark Themes + EN/UK UI:** Persistent theme and language preferences stored in `localStorage`.
 - **Show/Hide Toggle:** Protect sensitive API keys and secrets from screen peering.
 
 ## Quick Start
@@ -45,6 +46,15 @@ python app.py
 cd ../frontend
 npm install
 npm run dev
+```
+
+Access the Vite dev server at `http://localhost:5173` (with `/api` proxied to `http://localhost:5000`).
+
+### Running Tests
+
+```bash
+pip install -r backend/requirements.txt pytest
+pytest -v backend/tests
 ```
 
 ## API Reference
