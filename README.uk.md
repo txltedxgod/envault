@@ -2,47 +2,53 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Захищений менеджер змінних середовища для команд із шифруванням AES-128, історією версій, світлою/темною темою та підтримкою EN/UK інтерфейсу.
-
-## Можливості
+[![CI](https://github.com/txltedxgod/envault/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/envault/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
 
 - **Групування за проєктами:** Розділяйте змінні середовища між проєктами.
-- **Шифрування при зберіганні:** Усі секретні значення симетрично шифруються через Fernet (AES-128-CBC + HMAC).
-- **Редагування та історія версій:** Оновлюйте ключі й значення змінних та переглядайте попередні ревізії.
-- **Експорт у `.env`:** Завантаження конфігурації проєкту у форматі `.env` в один клік.
-- **Світла й темна теми + EN/UK інтерфейс:** Збереження теми та мови в `localStorage`.
+
+## Ключові особливості
+
+- **Чітка структура на Python** — основні компоненти зосереджені в `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
+
+---
+
+## Архітектура
+
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
+```
+
+## Структура проєкту
+
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+backend/ (Dockerfile, app.py, crypto.py, models.py...)
+docker-compose.yml
+frontend/ (Dockerfile, index.html, package-lock.json, package.json...)
+pyproject.toml
+```
 
 ## Швидкий старт
 
-### Через Docker Compose
+```bash
+pip install -r requirements.txt
+uvicorn backend.app:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-Фронтенд доступний на `http://localhost:3000`, API — на `http://localhost:5000`.
-
-### Локальний запуск
+## Тестування
 
 ```bash
-# Backend
-cd backend
-pip install -r requirements.txt
-python app.py
-
-# Frontend
-cd ../frontend
-npm install
-npm run dev
-```
-
-Vite dev-сервер відкриється на `http://localhost:5173` (із проксі `/api` на `http://localhost:5000`).
-
-### Запуск тестів
-
-```bash
-pip install -r backend/requirements.txt pytest
-pytest -v backend/tests
+ruff check .
 ```
 
 ## Ліцензія
